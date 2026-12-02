@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investigación | Rendimiento Académico</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f7fb;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+header {
+    background: #101d35;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+.hero {
+    background: linear-gradient(120deg, #101d35, #1d4e89);
+    color: white;
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.hero span {
+    color: #60a5fa;
+}
+
+.hero h1 {
+    font-size: 43px;
+    max-width: 850px;
+    margin: 15px auto;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 15px auto 25px;
+    color: #dbeafe;
+}
+
+.btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 8px;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    color: #17365d;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #0000000d;
+}
+
+.card h3 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.number {
+    font-size: 34px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.dark {
+    background: #e8eef7;
+}
+
+.content {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.content h3 {
+    color: #1d4e89;
+    margin: 22px 0 8px;
+}
+
+.content p, .content li {
+    margin-bottom: 10px;
+}
+
+.content ul {
+    padding-left: 25px;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.chart-card {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.chart-card canvas {
+    max-height: 300px;
+}
+
+.code-box {
+    background: #101d35;
+    color: #bfdbfe;
+    padding: 25px;
+    border-radius: 12px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+}
+
+footer {
+    background: #101d35;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+@media(max-width: 650px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 6px;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    section {
+        padding: 45px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DATA SCIENCE</div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#proyecto">Proyecto</a>
+        <a href="#metodologia">Metodología</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#conclusiones">Conclusiones</a>
+    </nav>
+</header>
+
+<!-- INICIO -->
+<div class="hero" id="inicio">
+    <p>PROYECTO DE INVESTIGACIÓN UNIVERSITARIA</p>
+
+    <h1>
+        Análisis del rendimiento académico
+        de estudiantes mediante <span>Python</span>
+    </h1>
+
+    <p>
+        Una investigación demostrativa que integra programación,
+        bases de datos y herramientas estadísticas para explorar
+        los factores relacionados con el rendimiento académico.
+    </p>
+
+    <a href="#proyecto" class="btn">Conocer el proyecto</a>
+    <a href="#resultados" class="btn">Ver análisis</a>
+</div>
+
+<!-- PROYECTO -->
+<section id="proyecto">
+    <div class="section-title">
+        <h2>Descripción del proyecto</h2>
+        <p>Conociendo nuestra investigación</p>
+    </div>
+
+    <div class="content">
+        <h3>Planteamiento del problema</h3>
+
+        <p>
+            El rendimiento académico constituye un aspecto importante
+            en la formación universitaria. Por ello, resulta relevante
+            explorar cómo variables como las horas de estudio y la
+            asistencia se relacionan con las calificaciones.
+        </p>
+
+        <h3>Objetivo general</h3>
+
+        <p>
+            Analizar estadísticamente el rendimiento académico de
+            estudiantes universitarios mediante Python, utilizando
+            herramientas de procesamiento de datos, bases de datos
+            y análisis estadístico.
+        </p>
+
+        <h3>Objetivos específicos</h3>
+
+        <ul>
+            <li>Organizar una base de datos de estudiantes.</li>
+            <li>Calcular medidas estadísticas descriptivas.</li>
+            <li>Explorar la relación entre horas de estudio y notas.</li>
+            <li>Aplicar correlación y regresión lineal múltiple.</li>
+            <li>Representar los resultados mediante gráficos.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- INDICADORES -->
+<section class="dark">
+    <div class="section-title">
+        <h2>Datos del estudio</h2>
+        <p>Características de la base de datos simulada</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <p>Estudiantes</p>
+            <div class="number">100</div>
+            <small>Registros simulados</small>
+        </div>
+
+        <div class="card">
+            <p>Variables</p>
+            <div class="number">4</div>
+            <small>Edad, horas, asistencia y nota</small>
+        </div>
+
+        <div class="card">
+            <p>Herramientas</p>
+            <div class="number">3+</div>
+            <small>Python, SQL y librerías estadísticas</small>
+        </div>
+
+        <div class="card">
+            <p>Modelo</p>
+            <div class="number">01</div>
+            <small>Regresión lineal múltiple</small>
+        </div>
+    </div>
+</section>
+
+<!-- METODOLOGIA -->
+<section id="metodologia">
+    <div class="section-title">
+        <h2>Metodología</h2>
+        <p>Procedimiento de análisis de información</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h3>01. Recolección</h3>
+            <p>Generación de datos simulados de 100 estudiantes.</p>
+        </div>
+
+        <div class="card">
+            <h3>02. Almacenamiento</h3>
+            <p>Creación de una base de datos mediante SQLite.</p>
+        </div>
+
+        <div class="card">
+            <h3>03. Procesamiento</h3>
+            <p>Limpieza y organización de datos con Pandas.</p>
+        </div>
+
+        <div class="card">
+            <h3>04. Análisis</h3>
+            <p>Aplicación de estadística descriptiva y correlación.</p>
+        </div>
+
+        <div class="card">
+            <h3>05. Modelamiento</h3>
+            <p>Estimación de un modelo de regresión lineal múltiple.</p>
+        </div>
+
+        <div class="card">
+            <h3>06. Visualización</h3>
+            <p>Representación gráfica de los resultados obtenidos.</p>
+        </div>
+    </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="dark" id="resultados">
+    <div class="section-title">
+        <h2>Visualización de datos</h2>
+        <p>Ejemplos gráficos del análisis estadístico</p>
+    </div>
+
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h3>Distribución de notas</h3>
+            <canvas id="notasChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Horas de estudio</h3>
+            <canvas id="horasChart"></canvas>
+        </div>
+    </div>
+
+    <p style="text-align:center;margin-top:20px;font-size:13px;">
+        Los gráficos de esta demostración utilizan valores ilustrativos.
+        Reemplázalos por los resultados reales generados en Python.
+    </p>
+</section>
+
+<!-- HERRAMIENTAS -->
+<section>
+    <div class="section-title">
+        <h2>Herramientas tecnológicas</h2>
+        <p>Tecnologías utilizadas en el desarrollo</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Python</h3>
+            <p>Lenguaje principal para el procesamiento y análisis de datos.</p>
+        </div>
+
+        <div class="card">
+            <h3>Pandas y NumPy</h3>
+            <p>Organización, manipulación y operaciones numéricas.</p>
+        </div>
+
+        <div class="card">
+            <h3>SQLite</h3>
+            <p>Almacenamiento y consulta de información.</p>
+        </div>
+
+        <div class="card">
+            <h3>Matplotlib</h3>
+            <p>Creación de gráficos estadísticos.</p>
+        </div>
+
+        <div class="card">
+            <h3>Scikit-learn</h3>
+            <p>Construcción de modelos de regresión.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CODIGO -->
+<section class="dark">
+    <div class="section-title">
+        <h2>Desarrollo en Python</h2>
+        <p>Ejemplo del procesamiento de información</p>
+    </div>
+
+    <div class="content">
+        <div class="code-box"><code>
+import pandas as pd
+import numpy as np
+
+datos = pd.read_excel("estudiantes.xlsx")
+
+print(datos.head())
+
+print(datos.describe())
+
+promedio = datos["Nota"].mean()
+
+print("Promedio:", promedio)
+        </code></div>
+    </div>
+</section>
+
+<!-- CONCLUSIONES -->
+<section id="conclusiones">
+    <div class="section-title">
+        <h2>Conclusiones</h2>
+    </div>
+
+    <div class="content">
+        <p>
+            <strong>Primera:</strong> Python permite organizar y procesar
+            información de manera eficiente.
+        </p>
+
+        <p>
+            <strong>Segunda:</strong> Las herramientas estadísticas
+            permiten resumir y explorar el comportamiento de las variables.
+        </p>
+
+        <p>
+            <strong>Tercera:</strong> La correlación y la regresión
+            permiten estudiar asociaciones entre las variables analizadas.
+        </p>
+
+        <p>
+            <strong>Cuarta:</strong> La integración de Python y SQLite
+            facilita el almacenamiento, consulta y análisis de datos.
+        </p>
+
+        <p style="margin-top:20px;color:#64748b;">
+            Nota: las conclusiones son demostrativas y deberán ajustarse
+            a los resultados reales de los datos simulados.
+        </p>
+    </div>
+</section>
+
+<footer>
+    <h3>PROYECTO DE INVESTIGACIÓN</h3>
+    <p>Python | Bases de datos | Estadística</p>
+    <p>2026 - Presentación académica</p>
+</footer>
+
+<script>
+new Chart(document.getElementById("notasChart"), {
+    type: "bar",
+    data: {
+        labels: ["8-10", "11-13", "14-16", "17-20"],
+        datasets: [{
+            label: "Cantidad de estudiantes",
+            data: [15, 25, 35, 25],
+            backgroundColor: "#2563eb"
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: true }
+        }
+    }
+});
+
+new Chart(document.getElementById("horasChart"), {
+    type: "doughnut",
+    data: {
+        labels: ["1-2 horas", "3-4 horas", "5-6 horas", "7-8 horas"],
+        datasets: [{
+            data: [20, 30, 35, 15],
+            backgroundColor: [
+                "#2563eb",
+                "#60a5fa",
+                "#0f766e",
+                "#f59e0b"
+            ]
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+</script>
+
+</body>
+</html>
